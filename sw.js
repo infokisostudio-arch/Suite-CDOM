@@ -1,6 +1,6 @@
 // Service worker Suite CDOM
 // Quando pubblichi una nuova versione della suite, cambia il numero qui sotto (v1 -> v2 ...)
-const CACHE = 'suite-cdom-v7';
+const CACHE = 'suite-cdom-v8';
 
 const APP_SHELL = [
   '/',
@@ -35,11 +35,15 @@ self.addEventListener('fetch', (event) => {
 
   // Pagina principale: prima la rete (così vedi sempre l'ultima versione), se sei offline usa la copia salvata
   if (req.mode === 'navigate') {
+    const isApp = url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html');
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('/index.html', copy));
+          // salvo per l'uso offline solo la pagina dell'app arrivata correttamente (mai pagine di errore)
+          if (isApp && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('/index.html', copy));
+          }
           return res;
         })
         .catch(() => caches.match('/index.html'))
