@@ -1,6 +1,6 @@
 // Service worker Suite CDOM
 // Quando pubblichi una nuova versione della suite, cambia il numero qui sotto (v1 -> v2 ...)
-const CACHE = 'suite-cdom-v8';
+const CACHE = 'suite-cdom-v10';
 
 const APP_SHELL = [
   '/',
